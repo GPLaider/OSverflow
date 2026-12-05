@@ -1,6 +1,13 @@
-# OSverflow Edge 40 — OSVLYRIQ1
+# OSverflow Edge 40 — OSVLYRIQ1 (Experimental Preview Notes)
 
-First public release of OSverflow for the Motorola Edge 40 (lyriq, MT6893 / Dimensity 8020 class), based on LineageOS 23.2 / Android 16 (BP4A.251205.006), framework security patch 2026-08-01.
+> [!NOTE]
+> These notes document an experimental `userdebug` preview build (`OSVLYRIQ1`)
+> for Motorola Edge 40 (`lyriq`). This source repository contains **no binary
+> images, proprietary blobs, APKs, keyboxes, or signing keys**; see the root
+> [`README.md`](../../../README.md) and [`RELEASE_CHECKLIST.md`](../../../RELEASE_CHECKLIST.md)
+> for the current Source RC1 scope and open public-release gates.
+
+Experimental preview build of OSverflow for the Motorola Edge 40 (lyriq, MT6893 / Dimensity 8020 class), based on LineageOS 23.2 / Android 16 (BP4A.251205.006), framework security patch 2026-08-01.
 
 Build fingerprint: `motorola/osverflow_lyriq/lyriq:16/BP4A.251205.006/OSVLYRIQ1:userdebug/release-keys`
 
@@ -32,8 +39,8 @@ See `INSTALL.md` and `scripts/osv-public-install.sh`. The installer verifies the
 
 ## Runtime evidence (two devices)
 
-- Phone 1 (ZY22J58799): OSverflow→OSverflow update path, userdata and eSIM preserved, two distinct normal boots on slot B, `uid=0(root)`, `u:r:su:s0`, Enforcing; Viettel LTE IN_SERVICE (voice/SMS/video/data), carrier aggregation on, IMS APN connected; eUICC feature, controller, EuiccGoogle and EuiccPartnerApp present; Tailscale app and settings preserved
-- Phone 2 (ZY22HZPLL8): same update path, one verified boot, `uid=0(root)`, `u:r:su:s0`, Enforcing; Play Integrity 3-green with `PLAY_RECOGNIZED` (see below)
+- Phone 1 (serial redacted): OSverflow→OSverflow update path, userdata and eSIM preserved, two distinct normal boots on slot B, `uid=0(root)`, `u:r:su:s0`, Enforcing; Viettel LTE IN_SERVICE (voice/SMS/video/data), carrier aggregation on, IMS APN connected; eUICC feature, controller, EuiccGoogle and EuiccPartnerApp present; Tailscale app and settings preserved
+- Phone 2 (serial redacted): same update path, one verified boot, `uid=0(root)`, `u:r:su:s0`, Enforcing; Play Integrity 3-green with `PLAY_RECOGNIZED` (see below)
 
 ## Play Integrity
 
@@ -55,4 +62,4 @@ The keybox and `pif_config` used for that verdict live in userdata, are not part
 
 ## Source
 
-Reproducible source is published under https://github.com/OSverflow/ — device tree plus OSverflow forks of the 26 patched upstream projects, pinned in `osverflow-lyriq.xml`. Private signing keys (APK/APEX, AVB, and the GmsCompat application key) are not published; builds made from source must generate their own keys.
+Reproducible source is published under https://github.com/GPLaider/ — device tree plus OSverflow forks of the 26 patched upstream projects, pinned in `osverflow-lyriq.xml`. Private signing keys (APK/APEX, AVB, and the GmsCompat application key), proprietary blobs, and user keyboxes are not published; builds made from source must supply their own keys and stock-firmware extraction inputs.

@@ -4,12 +4,19 @@ OSverflow is an independent Android platform project derived from AOSP and
 LineageOS. The first supported target is the Motorola Edge 40
 (`lyriq`, XT2303-2).
 
-This repository is a **source release candidate**, not an installable public ROM
-release. It packages the independently reviewable OSverflow features, their trust
-boundaries, and the first device support contract. The accepted Lyriq RC1 binary
-is deliberately not tracked while first-install qualification, complete source
-and notice closure, current security-patch integration, `user` build conversion,
-and proprietary redistribution review remain open.
+This repository is a **research Android 16 source release candidate (RC1)**, not
+an installable public ROM release. It packages the independently reviewable
+OSverflow features, their trust boundaries, and the first device support
+contract.
+
+> [!IMPORTANT]
+> **No proprietary blobs, firmware images, APKs, keyboxes, or signing keys are
+> included in this repository.** All tracked artifacts are source patches,
+> documentation, verification scripts, and hash-pinned manifests only. The
+> accepted Lyriq RC1 binary is deliberately not tracked while first-install
+> qualification, complete source and notice closure, current security-patch
+> integration, `user` build conversion, and proprietary redistribution review
+> remain open.
 
 ## Included source packages
 
@@ -25,7 +32,11 @@ and proprietary redistribution review remain open.
 
 See [feature status](docs/FEATURES.md), [release model](docs/RELEASE_MODEL.md),
 [source RC1 notes](docs/SOURCE_RELEASE_RC1.md),
-[license audit](docs/LICENSE_AUDIT.md), [Lyriq support](devices/motorola/lyriq/README.md),
+[provenance](docs/PROVENANCE.md),
+[license audit](docs/LICENSE_AUDIT.md),
+[release checklist](RELEASE_CHECKLIST.md),
+[security policy](SECURITY.md),
+[Lyriq support](devices/motorola/lyriq/README.md),
 and the separate
 [`android_device_motorola_lyriq`](https://github.com/GPLaider/android_device_motorola_lyriq)
 source candidate before reusing anything.
@@ -94,3 +105,10 @@ or permission to redistribute either binary.
 OSverflow is not an official LineageOS, GrapheneOS, Motorola, Google, F-Droid,
 or Tailscale product. Upstream names identify provenance or interoperability
 only. Preserve upstream licenses, file headers, notices, and trademarks.
+
+## License & governance
+
+- License: [Apache License 2.0](LICENSE)
+- Third-party & upstream attributions: [NOTICE](NOTICE)
+- Security reporting: [SECURITY.md](SECURITY.md)
+- Contributing: [CONTRIBUTING.md](CONTRIBUTING.md)

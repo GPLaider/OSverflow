@@ -5,8 +5,8 @@
 The public tree is currently a source release candidate. No public installable
 OSverflow build is designated as a stable security release.
 
-Report vulnerabilities through a private GitHub Security Advisory after the
-repository is published. Do not attach device identifiers, subscriber data,
+Report vulnerabilities through a private GitHub Security Advisory on this
+repository. Do not attach device identifiers, subscriber data,
 Tailscale addresses, ADB keys, activation codes, signing keys, keyboxes, private
 certificates, or unredacted logs to a public issue.
 
