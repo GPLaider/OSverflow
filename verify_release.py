@@ -250,7 +250,10 @@ def verify_lyriq_platform_support() -> None:
 
     root = ElementTree.parse(LYRIQ_LOCAL_MANIFEST).getroot()
     remotes = {item.get("name"): item.get("fetch") for item in root.findall("remote")}
-    if remotes != {"osverflow-github": "https://github.com/"}:
+    if remotes != {
+        "osverflow": "https://github.com/GPLaider/",
+        "osverflow-github": "https://github.com/",
+    }:
         raise SystemExit("unexpected Lyriq local-manifest remotes")
     projects = {
         item.get("path"): (
@@ -258,68 +261,73 @@ def verify_lyriq_platform_support() -> None:
         )
         for item in root.findall("project")
     }
-    if projects != {
-        "device/motorola/lyriq": (
-            "GPLaider/android_device_motorola_lyriq",
-            "osverflow-github",
-            "5eab908054b184268bee7b11d6e93841c0b27f68",
-        ),
-        "packages/apps/GmsCompat": (
-            "VoltageOS/packages_apps_GmsCompat",
-            "osverflow-github",
-            "ec541b9f7ff42faad5aa553e4bb255014aec2527",
-        ),
-        "external/GmsCompatConfig": (
-            "GrapheneOS/platform_external_GmsCompatConfig",
-            "osverflow-github",
-            "87b8bc336cc6aca7fe480cfcc98aaaeecfd7eb6a",
-        ),
-        "external/AppCompatConfig": (
-            "GrapheneOS/platform_external_AppCompatConfig",
-            "osverflow-github",
-            "6e90a551fdd9b92739076b3916c1cdee944faaa4",
-        ),
-        "packages/apps/AppCompatConfig": (
-            "GrapheneOS/platform_packages_apps_AppCompatConfig",
-            "osverflow-github",
-            "4bcc537aea249d2caf16c5f0425437dde175f979",
-        ),
-    }:
+    expected_projects = {
+        "frameworks/base": ("android_frameworks_base", "osverflow", "bea569fa0a649761c60dff25721ff6a394d628f4"),
+        "packages/apps/Settings": ("android_packages_apps_Settings", "osverflow", "ceb03d32cc09715478882fa20b95048080391b89"),
+        "packages/apps/LineageParts": ("android_packages_apps_LineageParts", "osverflow", "a0953214c66bc7b3b13a0e0ee7265e18ab05b0da"),
+        "frameworks/opt/telephony": ("android_frameworks_opt_telephony", "osverflow", "c103c81b1fe48e631c4db45d01bebfa591baa4e0"),
+        "packages/services/Telephony": ("android_packages_services_Telephony", "osverflow", "62672d24a7b68087a936491e0252606149ec92f5"),
+        "art": ("platform_art", "osverflow", "da85b33a7966101f6343682c9ecd2746fc2e5b94"),
+        "bionic": ("android_bionic", "osverflow", "02f23c97ad27ecc6765e6a0735fb815036eb6518"),
+        "frameworks/native": ("android_frameworks_native", "osverflow", "ffc80d6dfc78d1e30ff8e44382f97b8a90bb6844"),
+        "libcore": ("platform_libcore", "osverflow", "8ca27e355130e791f0ea5a080b280dcbe6d3b59d"),
+        "packages/modules/AppSearch": ("platform_packages_modules_AppSearch", "osverflow", "253df67d7818ec9acd8854dd467c5e859ae0dcb4"),
+        "packages/modules/Bluetooth": ("android_packages_modules_Bluetooth", "osverflow", "aebc9f6a69d4b02cbf5a3a608a6b68ec39ed5943"),
+        "packages/modules/ConfigInfrastructure": ("platform_packages_modules_ConfigInfrastructure", "osverflow", "a811ab9fff01575bd32763a4b509240cdd4612b4"),
+        "packages/modules/Connectivity": ("android_packages_modules_Connectivity", "osverflow", "02623a818d6219c21141f9e135c2cc6a281d8b42"),
+        "packages/modules/Nfc": ("android_packages_modules_Nfc", "osverflow", "f9fc833be9104361a71154f77a9a2b388352c405"),
+        "packages/modules/Permission": ("android_packages_modules_Permission", "osverflow", "7b80dfd894882e5fa2db4042945b5e2c64411621"),
+        "packages/modules/StatsD": ("platform_packages_modules_StatsD", "osverflow", "b501614f6cc378daaf9af632962d28b64dabe25b"),
+        "packages/providers/DownloadProvider": ("android_packages_providers_DownloadProvider", "osverflow", "609d668b2322f5b4ac9e6bac3c5fcb34b8034b21"),
+        "system/tools/aidl": ("platform_system_tools_aidl", "osverflow", "86e7e9feab1397746e8cbadedd533d56aa40ec9f"),
+        "packages/modules/adb": ("android_packages_modules_adb", "osverflow", "5ce3394357cfbe653f9ad8d26e3cf7e084ff0186"),
+        "system/sepolicy": ("android_system_sepolicy", "osverflow", "32cc000f9c8b2ae02a40ea8776f9605433ef672d"),
+        "build/make": ("android_build", "osverflow", "f9979c84a31055c81c97431db2bed8efd70d58e5"),
+        "device/lineage/sepolicy": ("android_device_lineage_sepolicy", "osverflow", "c10227c7c2eca995a8cc9a0db66a9c1b4c424e11"),
+        "external/selinux": ("platform_external_selinux", "osverflow", "7af9d71b66d931529aae2ebf6215c822f86a61ff"),
+        "packages/modules/Telephony": ("platform_packages_modules_Telephony", "osverflow", "c60e8f732aac19e49e8cc34603beac925131c607"),
+        "external/dng_sdk": ("android_external_dng_sdk", "osverflow", "46c1e1d5107336aa923103f0da0cf2b4ed960022"),
+        "external/libjxl": ("android_external_libjxl", "osverflow", "537d13c09a4a7866f9fd35e2b3a058af21d8859d"),
+        "device/motorola/lyriq": ("android_device_motorola_lyriq", "osverflow", "refs/heads/lyriq-bp4a"),
+        "packages/apps/GmsCompat": ("VoltageOS/packages_apps_GmsCompat", "osverflow-github", "ec541b9f7ff42faad5aa553e4bb255014aec2527"),
+        "external/GmsCompatConfig": ("GrapheneOS/platform_external_GmsCompatConfig", "osverflow-github", "87b8bc336cc6aca7fe480cfcc98aaaeecfd7eb6a"),
+        "external/AppCompatConfig": ("GrapheneOS/platform_external_AppCompatConfig", "osverflow-github", "6e90a551fdd9b92739076b3916c1cdee944faaa4"),
+        "packages/apps/AppCompatConfig": ("GrapheneOS/platform_packages_apps_AppCompatConfig", "osverflow-github", "4bcc537aea249d2caf16c5f0425437dde175f979"),
+    }
+    if projects != expected_projects:
         raise SystemExit("unexpected Lyriq local-manifest project pins")
 
-    extensions = {
-        item.get("path"): (item.get("name"), item.get("revision"))
-        for item in root.findall("extend-project")
+    removed = {item.get("name") for item in root.findall("remove-project")}
+    expected_removed = {
+        "LineageOS/android_frameworks_base",
+        "LineageOS/android_packages_apps_Settings",
+        "LineageOS/android_packages_apps_LineageParts",
+        "LineageOS/android_frameworks_opt_telephony",
+        "LineageOS/android_packages_services_Telephony",
+        "platform/art",
+        "LineageOS/android_bionic",
+        "LineageOS/android_frameworks_native",
+        "platform/libcore",
+        "platform/packages/modules/AppSearch",
+        "LineageOS/android_packages_modules_Bluetooth",
+        "platform/packages/modules/ConfigInfrastructure",
+        "LineageOS/android_packages_modules_Connectivity",
+        "LineageOS/android_packages_modules_Nfc",
+        "LineageOS/android_packages_modules_Permission",
+        "platform/packages/modules/StatsD",
+        "LineageOS/android_packages_providers_DownloadProvider",
+        "platform/system/tools/aidl",
+        "LineageOS/android_packages_modules_adb",
+        "LineageOS/android_system_sepolicy",
+        "LineageOS/android_build",
+        "LineageOS/android_device_lineage_sepolicy",
+        "platform/external/selinux",
+        "platform/packages/modules/Telephony",
+        "LineageOS/android_external_dng_sdk",
+        "LineageOS/android_external_libjxl",
     }
-    if extensions != {
-        "frameworks/base": ("LineageOS/android_frameworks_base", "aaa4284f7e061771afb58c789924397111487e62"),
-        "packages/apps/Settings": ("LineageOS/android_packages_apps_Settings", "adf61c13902a2789c965e6d74de5c466f5603b55"),
-        "packages/apps/LineageParts": ("LineageOS/android_packages_apps_LineageParts", "df5dd9d53b01553168fd9c57e5c6b8bc8b4550c7"),
-        "frameworks/opt/telephony": ("LineageOS/android_frameworks_opt_telephony", "21e2e9fc3cf0992bd91863aa33784ec5b24a806a"),
-        "packages/services/Telephony": ("LineageOS/android_packages_services_Telephony", "95e95093d0e9cca76b86906d414a7da6b95d45fe"),
-        "art": ("platform/art", "1690c6912a7972c9e62c39b48c706de9b8b18b4a"),
-        "bionic": ("LineageOS/android_bionic", "7ad2441de12bf7b5dc0055e0a940583d80fe104b"),
-        "frameworks/native": ("LineageOS/android_frameworks_native", "9a9d8be6865c1d6ebd10321375b082314de5ecf6"),
-        "libcore": ("platform/libcore", "1c599b67bcd3de5c50c79d0622e40b6de99b4cb4"),
-        "packages/modules/AppSearch": ("platform/packages/modules/AppSearch", "66fdb746655f01346649c34d380faf5dad593b98"),
-        "packages/modules/Bluetooth": ("LineageOS/android_packages_modules_Bluetooth", "b5d4b73e1122a714c3c5223b9932c7b733690c5d"),
-        "packages/modules/ConfigInfrastructure": ("platform/packages/modules/ConfigInfrastructure", "0c59a9196a09ef1f02571d10525e2cb1d2b8fc53"),
-        "packages/modules/Connectivity": ("LineageOS/android_packages_modules_Connectivity", "c9f3e7795256bd4a3f99d02e604e24fd1552c2b3"),
-        "packages/modules/Nfc": ("LineageOS/android_packages_modules_Nfc", "393ad5d17936a27b241f2796ff58f877ee9062aa"),
-        "packages/modules/Permission": ("LineageOS/android_packages_modules_Permission", "ee30155a8872cd022b5b7fb1983fdcf09e752723"),
-        "packages/modules/StatsD": ("platform/packages/modules/StatsD", "aae39057403d4538cb56c856b880fd02d5765a1e"),
-        "packages/providers/DownloadProvider": ("LineageOS/android_packages_providers_DownloadProvider", "6d2a304dc8237b2da9910799380636fe5b1f3970"),
-        "system/tools/aidl": ("platform/system/tools/aidl", "3747384b876442e7ea0c355fe5adc75b29362833"),
-        "packages/modules/adb": ("LineageOS/android_packages_modules_adb", "262cc9ada912c17f30f3130ae22e8012be4e10fe"),
-        "system/sepolicy": ("LineageOS/android_system_sepolicy", "885cc500f6078a766d1f6def5ce4c06c55841773"),
-        "build/make": ("LineageOS/android_build", "5a841be38fec92de9a8a408cf5812ca748ccc02e"),
-        "device/lineage/sepolicy": ("LineageOS/android_device_lineage_sepolicy", "c6e972cf4ff9bd472052b29cf8eae7bc3e70d378"),
-        "external/selinux": ("platform/external/selinux", "085c131ad1b984bfa8ffdafee7a976e9d89f403c"),
-        "packages/modules/Telephony": ("platform/packages/modules/Telephony", "6175c04a2cb3254455c58c9c653dc36a8a7e6dac"),
-        "external/dng_sdk": ("LineageOS/android_external_dng_sdk", "60de57ba9f18dd6366914ad74580063fe102c87c"),
-        "external/libjxl": ("LineageOS/android_external_libjxl", "4365ed52860edc6898277200c9bb41971f005e11"),
-    }:
-        raise SystemExit("unexpected Lyriq Android project anchor pins")
+    if removed != expected_removed:
+        raise SystemExit("unexpected Lyriq local-manifest remove-project entries")
 
 
 def verify_spdx() -> None:

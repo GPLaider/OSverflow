@@ -9,7 +9,7 @@
 - [x] Reusable privacy, call, and SMS patches are separated from the dirty ROM tree.
 - [x] Feature and Lyriq status distinguish device acceptance from export validation.
 - [x] Secret/binary/path scan passes on tracked candidates.
-- [ ] Repository visibility and public description selected by the maintainer.
+- [x] Repository visibility and public description selected by the maintainer.
 - [x] Android project integrations are replayable from their pinned upstreams.
 - [x] Lyriq clean-checkout manifest and six device-specific platform-support
       patches are pinned, hash-verified, and replayable at exact source anchors.
